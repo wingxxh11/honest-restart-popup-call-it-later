@@ -59,7 +59,11 @@ def check_scorer_gate(text):
 def main():
     check_scorer_gate(LINE)
     assert LINE.startswith("Restart required:"), LINE[:20]
+    # Clause 1 must carry the joke standalone (button-text wit);
+    # clause 2 must picture the harm already in progress.
     assert "call it later" in LINE
+    assert "reading '27%' out loud" in LINE
+    assert "6 months to say yes" in LINE
 
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
